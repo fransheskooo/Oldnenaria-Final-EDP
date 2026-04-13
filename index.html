@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Brew & Co. — Coffee Shop</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+        href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;0,900;1,400&family=Cormorant+Garamond:wght@300;400;500&family=DM+Sans:wght@300;400;500&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="style.css" />
+</head>
+
+<body>
+
+    <!-- ─── Page Loader (PAGE LOAD EVENT) ────────────────────────────── -->
+    <div id="loader">
+        <div class="loader-cup"></div>
+        <div class="loader-text">Brew &amp; Co.</div>
+    </div>
+
+    <!-- ─── Scroll Progress Bar (SCROLL EVENT) ───────────────────────── -->
+    <div id="progress-bar"></div>
+
+    <!-- ─── Keyboard Hint ────────────────────────────────────────────── -->
+    <div id="kb-hint">Press <kbd>ESC</kbd> to close menu &nbsp;·&nbsp; <kbd>M</kbd> to open menu</div>
+
+    <!-- ─── Toast ────────────────────────────────────────────────────── -->
+    <div id="toast" role="alert" aria-live="polite">
+        <div id="toast-title"></div>
+        <div id="toast-msg"></div>
+    </div>
+
+    <!-- ─── Sidebar Overlay ───────────────────────────────────────────── -->
+    <div id="overlay"></div>
+
+    <!-- ─── Sidebar (DYNAMIC SIDEBAR NAVIGATION) ─────────────────────── -->
+    <nav id="sidebar" aria-label="Site navigation">
+        <button class="sidebar-close" id="sidebar-close" aria-label="Close menu">✕</button>
+        <div class="sidebar-logo">Brew &amp; Co. <span>Est. 2018 · Manila</span></div>
+        <a href="#hero" class="sidebar-link" data-nav>Home</a>
+        <a href="#menu" class="sidebar-link" data-nav>Our Menu</a>
+        <a href="#about" class="sidebar-link" data-nav>Our Story</a>
+        <a href="#specials" class="sidebar-link" data-nav>Specials</a>
+        <a href="#contact" class="sidebar-link" data-nav>Reserve a Table</a>
+    </nav>
+
+    <!-- ─── Navbar ───────────────────────────────────────────────────── -->
+    <header id="navbar">
+        <div class="nav-brand">Brew &amp; Co.</div>
+        <ul class="nav-links">
+            <li><a href="#menu">Menu</a></li>
+            <li><a href="#about">Story</a></li>
+            <li><a href="#specials">Specials</a></li>
+            <li><a href="#contact">Reserve</a></li>
+        </ul>
+        <div style="display:flex;gap:12px;align-items:center;">
+            <button id="cart-btn"
+                onclick="showToast('☕ Your Cart','You have ' + cartCount + ' item(s) in your order.')">
+                ☕ Cart <span id="cart-count">0</span>
+            </button>
+            <button id="hamburger" aria-label="Open menu" aria-expanded="false">
+                <span></span><span></span><span></span>
+            </button>
+        </div>
+    </header>
+
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!-- HERO SECTION (PARALLAX + PAGE LOAD REVEAL)                    -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <section id="hero">
+        <div id="parallax-bg"></div>
+        <div class="hero-overlay"></div>
+        <div class="hero-content" id="hero-content">
+            <p class="hero-eyebrow">Specialty Coffee · Manila</p>
+            <h1 class="hero-title">Where Every<br>Sip <em>Matters.</em></h1>
+            <p class="hero-sub">Handcrafted blends, freshly roasted single-origins, and warm spaces made for the ones
+                who live for that perfect cup.</p>
+            <div class="hero-actions">
+                <!-- BUTTON CLICK EVENT -->
+                <button class="btn btn-primary" onclick="scrollToSection('#menu')">☕ Explore Menu</button>
+                <button class="btn btn-outline" onclick="scrollToSection('#contact')">Reserve a Table</button>
+            </div>
+        </div>
+        <div class="scroll-hint">
+            <span>Scroll</span>
+            <div class="scroll-hint-line"></div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!-- MENU SECTION                                                   -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <section id="menu">
+        <span class="section-label reveal">Our Menu</span>
+        <h2 class="section-title reveal reveal-delay-1">Crafted with <em
+                style="font-style:italic;color:var(--accent);">Passion</em></h2>
+        <p class="section-desc reveal reveal-delay-2">From rich espresso pulls to creamy cold brews, every item is made
+            to order with locally sourced ingredients.</p>
+
+        <!-- Tab Buttons — BUTTON CLICK EVENT -->
+        <div class="menu-tabs reveal reveal-delay-3">
+            <button class="tab-btn active" onclick="filterMenu('all')">All</button>
+            <button class="tab-btn" onclick="filterMenu('espresso')">Espresso</button>
+            <button class="tab-btn" onclick="filterMenu('cold')">Cold Brew</button>
+            <button class="tab-btn" onclick="filterMenu('pastry')">Pastries</button>
+            <button class="tab-btn" onclick="filterMenu('seasonal')">Seasonal</button>
+        </div>
+
+        <div class="menu-grid" id="menu-grid"></div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!-- ABOUT + VIDEO SECTION                                          -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <section id="about" style="background:var(--bg);">
+        <!-- VIDEO EVENTS: play, pause, ended -->
+        <div class="video-wrap reveal">
+            <div class="video-badge" id="video-badge">● Live</div>
+            <video id="promo-video" preload="metadata"
+                poster="https://images.unsplash.com/photo-1495474472287-4d71bcdd2085?w=800&q=80" loop>
+                <source src="/home/cae115/Downloads/tiktokio.com1774848483_1Hsl9GYzdNCIIvBx7SiI.mp4" type="video/mp4" />
+                Your browser does not support the video element.
+            </video>
+            <div class="video-controls">
+                <button id="play-btn" aria-label="Play or pause video">▶</button>
+                <span id="video-status">Click to play our story</span>
+            </div>
+        </div>
+
+        <div class="about-content">
+            <span class="section-label reveal">Our Story</span>
+            <h2 class="section-title reveal reveal-delay-1">Born from a Love<br>of <em
+                    style="font-style:italic;color:var(--accent);">Good Coffee</em></h2>
+            <p class="section-desc reveal reveal-delay-2" style="margin-bottom:0;">
+                Brew &amp; Co. started in a small corner of Bonifacio Global City in 2018. We believe great coffee isn't
+                just a beverage — it's a ritual, a pause, a conversation. Every cup is a craft.
+            </p>
+            <div class="stats-row reveal reveal-delay-3">
+                <div class="stat">
+                    <div class="stat-num">12+</div>
+                    <div class="stat-label">Origins Sourced</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-num">50k</div>
+                    <div class="stat-label">Cups Served</div>
+                </div>
+                <div class="stat">
+                    <div class="stat-num">7 yrs</div>
+                    <div class="stat-label">In Business</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!-- PARALLAX STRIP (IMAGE PARALLAX EFFECT)                        -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <div id="parallax-strip">
+        <div id="parallax-strip-bg"></div>
+        <div class="parallax-strip-overlay"></div>
+        <div class="parallax-strip-content">
+            <p class="parallax-quote">"Life is too short for <em>bad coffee.</em>"</p>
+        </div>
+    </div>
+
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!-- SPECIALS + WINDOW RESIZE INFO                                  -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <section id="specials">
+        <span class="section-label reveal">This Week</span>
+        <h2 class="section-title reveal reveal-delay-1">Today's Specials</h2>
+        <!-- WINDOW RESIZE EVENT feedback -->
+        <div id="resize-label">🖥️ Window width: <strong id="win-size">--</strong> · Layout: <strong
+                id="layout-mode">--</strong></div>
+
+        <div style="display:grid;grid-template-columns:repeat(auto-fill,minmax(280px,1fr));gap:24px;">
+            <div class="reveal reveal-delay-1"
+                style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:28px;">
+                <div style="font-size:2rem;margin-bottom:12px;">☕</div>
+                <h3 style="font-family:var(--font-head);font-size:1.2rem;color:var(--cream);margin-bottom:8px;">Ube
+                    Latte</h3>
+                <p style="font-size:0.85rem;color:var(--muted);margin-bottom:16px;">A Filipino twist — ube-infused
+                    steamed milk with a double ristretto shot. Limited daily.</p>
+                <button class="btn btn-primary" style="padding:10px 20px;font-size:0.8rem;"
+                    onclick="addToCart('Ube Latte','₱195')">Order Now</button>
+            </div>
+            <div class="reveal reveal-delay-2"
+                style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:28px;">
+                <div style="font-size:2rem;margin-bottom:12px;">🍮</div>
+                <h3 style="font-family:var(--font-head);font-size:1.2rem;color:var(--cream);margin-bottom:8px;">Leche
+                    Flan Flat White</h3>
+                <p style="font-size:0.85rem;color:var(--muted);margin-bottom:16px;">Silky leche flan caramel drizzled
+                    over velvety microfoam. Weekend exclusive.</p>
+                <button class="btn btn-primary" style="padding:10px 20px;font-size:0.8rem;"
+                    onclick="addToCart('Leche Flan Flat White','₱210')">Order Now</button>
+            </div>
+            <div class="reveal reveal-delay-3"
+                style="background:var(--card);border:1px solid var(--border);border-radius:12px;padding:28px;">
+                <div style="font-size:2rem;margin-bottom:12px;">🌿</div>
+                <h3 style="font-family:var(--font-head);font-size:1.2rem;color:var(--cream);margin-bottom:8px;">Pandan
+                    Cold Brew</h3>
+                <p style="font-size:0.85rem;color:var(--muted);margin-bottom:16px;">16-hour cold steeped with fresh
+                    pandan leaves. Earthy, sweet, and refreshing.</p>
+                <button class="btn btn-primary" style="padding:10px 20px;font-size:0.8rem;"
+                    onclick="addToCart('Pandan Cold Brew','₱185')">Order Now</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <!-- CONTACT / RESERVATION FORM                                     -->
+    <!-- FORM SUBMISSION EVENT with validation                         -->
+    <!-- ═══════════════════════════════════════════════════════════════ -->
+    <section id="contact" style="background:var(--bg);">
+        <div class="contact-info reveal">
+            <span class="section-label">Visit Us</span>
+            <h2 class="section-title">Reserve a <em style="font-style:italic;color:var(--accent);">Table</em></h2>
+            <p class="section-desc">Book your seat ahead and arrive to a warm cup waiting for you.</p>
+
+            <div class="contact-detail">
+                <div class="contact-icon">📍</div>
+                <div class="contact-detail-text">
+                    <strong>Address</strong>
+                    <span>5th Ave, Bonifacio Global City, Taguig, Metro Manila</span>
+                </div>
+            </div>
+            <div class="contact-detail">
+                <div class="contact-icon">🕐</div>
+                <div class="contact-detail-text">
+                    <strong>Hours</strong>
+                    <span>Mon – Fri: 7:00 AM – 9:00 PM · Sat–Sun: 8:00 AM – 10:00 PM</span>
+                </div>
+            </div>
+            <div class="contact-detail">
+                <div class="contact-icon">📞</div>
+                <div class="contact-detail-text">
+                    <strong>Phone</strong>
+                    <span>+63 917 123 4567</span>
+                </div>
+            </div>
+            <div class="contact-detail">
+                <div class="contact-icon">✉️</div>
+                <div class="contact-detail-text">
+                    <strong>Email</strong>
+                    <span>hello@brewandco.ph</span>
+                </div>
+            </div>
+        </div>
+
+        <div class="reveal reveal-delay-1">
+            <form id="reservation-form" novalidate>
+                <div class="form-group">
+                    <label for="f-name">Full Name *</label>
+                    <input type="text" id="f-name" name="name" placeholder="e.g. Maria Santos" />
+                    <div class="field-error" id="err-name">Please enter your full name.</div>
+                </div>
+                <div class="form-group">
+                    <label for="f-email">Email Address *</label>
+                    <input type="email" id="f-email" name="email" placeholder="maria@email.com" />
+                    <div class="field-error" id="err-email">Please enter a valid email address.</div>
+                </div>
+                <div class="form-group">
+                    <label for="f-phone">Phone Number</label>
+                    <input type="tel" id="f-phone" name="phone" placeholder="+63 9XX XXX XXXX" />
+                </div>
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:16px;">
+                    <div class="form-group">
+                        <label for="f-date">Date *</label>
+                        <input type="date" id="f-date" name="date" />
+                        <div class="field-error" id="err-date">Please select a date.</div>
+                    </div>
+                    <div class="form-group">
+                        <label for="f-guests">Guests *</label>
+                        <select id="f-guests" name="guests">
+                            <option value="">Select</option>
+                            <option value="1">1 Guest</option>
+                            <option value="2">2 Guests</option>
+                            <option value="3">3 Guests</option>
+                            <option value="4">4 Guests</option>
+                            <option value="5+">5+ Guests</option>
+                        </select>
+                        <div class="field-error" id="err-guests">Please select number of guests.</div>
+                    </div>
+                </div>
+                <div class="form-group">
+                    <label for="f-msg">Special Requests</label>
+                    <textarea id="f-msg" name="message"
+                        placeholder="Dietary needs, preferred seating, special occasions…"></textarea>
+                </div>
+                <button type="submit" class="btn btn-primary" style="width:100%;justify-content:center;">
+                    Confirm Reservation ✓
+                </button>
+            </form>
+        </div>
+    </section>
+
+    <!-- ─── Footer ───────────────────────────────────────────────────── -->
+    <footer>
+        <div class="footer-brand">
+            Brew &amp; Co.
+            <span>Specialty Coffee · BGC, Manila</span>
+        </div>
+        <div class="footer-links">
+            <a href="#menu">Menu</a>
+            <a href="#about">Story</a>
+            <a href="#contact">Reserve</a>
+            <a href="#" onclick="showToast('Privacy Policy','Coming soon!')">Privacy</a>
+        </div>
+        <div class="footer-copy">© 2025 Brew &amp; Co. All rights reserved.</div>
+    </footer>
+
+    <script src="script.js"></script>
+
+</body>
+
+</html>
